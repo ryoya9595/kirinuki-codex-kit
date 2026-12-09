@@ -44,7 +44,29 @@ if [ ! -f "$WORK/config.json" ]; then
   "credit": "あべむつき【ラッキーマイン】"
 }
 EOF
-  echo "config.json を作りました（チャンネル名と紹介URLは、Codexが最初に聞いて書き込みます）"
+  echo "config.json を作りました（チャンネル名と紹介URLは、AIが最初に聞いて書き込みます）"
+fi
+
+# 作業フォルダの道しるべ（スキルがうまく読み込まれないときの保険。すでにあれば上書きしない）
+# AGENTS.md＝Codex など AGENTS.md を読むAI用／CLAUDE.md＝Claude Code 用（AGENTS.md を読み込むだけ）
+if [ ! -f "$WORK/AGENTS.md" ]; then
+  cat > "$WORK/AGENTS.md" <<'EOF'
+# 切り抜きキットの作業フォルダ
+
+このフォルダは、あべむつき【ラッキーマイン】の公認切り抜き動画を作る「切り抜きキット」の作業フォルダです。
+切り抜き動画を頼まれたら、次のうち、あるものの SKILL.md を読んで、その手順どおりに進めてください。
+
+- ~/.claude/skills/my-kirinuki/SKILL.md（Claude Code）
+- ~/.agents/skills/my-kirinuki/SKILL.md（Codex など）
+- ~/.codex/skills/my-kirinuki/SKILL.md（前の版で入れた人）
+
+Windows では ~ を %USERPROFILE% に読みかえてください。
+EOF
+  echo "AGENTS.md を作りました"
+fi
+if [ ! -f "$WORK/CLAUDE.md" ]; then
+  printf '%s\n' '@AGENTS.md' > "$WORK/CLAUDE.md"
+  echo "CLAUDE.md を作りました"
 fi
 
 echo ""

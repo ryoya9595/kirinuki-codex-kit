@@ -65,7 +65,7 @@ if (-not $PYEXE) {
   winget install --id Python.Python.3.12 -e --scope user --accept-source-agreements --accept-package-agreements
   Refresh-Path
   $PYEXE = Find-Python
-  if (-not $PYEXE) { Fail "Python 3.12 を入れられませんでした。Codex（ChatGPTアプリ）を一度閉じて開き直してから、もう一度このスクリプトを実行してください。" }
+  if (-not $PYEXE) { Fail "Python 3.12 を入れられませんでした。使っているAIのアプリを一度閉じて開き直してから、もう一度このスクリプトを実行してください。" }
 }
 Write-Host "OK: $PYEXE"
 
@@ -91,7 +91,32 @@ $CFG = Join-Path $WORK "config.json"
 if (-not (Test-Path $CFG)) {
   $json = "{`n  ""channel_name"": """",`n  ""affiliate_url"": """",`n  ""credit"": ""あべむつき【ラッキーマイン】""`n}`n"
   [System.IO.File]::WriteAllText($CFG, $json, (New-Object System.Text.UTF8Encoding($false)))
-  Write-Host "config.json を作りました（チャンネル名と紹介URLは、Codexが最初に聞いて書き込みます）"
+  Write-Host "config.json を作りました（チャンネル名と紹介URLは、AIが最初に聞いて書き込みます）"
+}
+
+# 作業フォルダの道しるべ（スキルがうまく読み込まれないときの保険。すでにあれば上書きしない）
+# AGENTS.md＝Codex など AGENTS.md を読むAI用／CLAUDE.md＝Claude Code 用（AGENTS.md を読み込むだけ）
+$AGM = Join-Path $WORK "AGENTS.md"
+if (-not (Test-Path $AGM)) {
+  $agents = @(
+    "# 切り抜きキットの作業フォルダ",
+    "",
+    "このフォルダは、あべむつき【ラッキーマイン】の公認切り抜き動画を作る「切り抜きキット」の作業フォルダです。",
+    "切り抜き動画を頼まれたら、次のうち、あるものの SKILL.md を読んで、その手順どおりに進めてください。",
+    "",
+    "- ~/.claude/skills/my-kirinuki/SKILL.md（Claude Code）",
+    "- ~/.agents/skills/my-kirinuki/SKILL.md（Codex など）",
+    "- ~/.codex/skills/my-kirinuki/SKILL.md（前の版で入れた人）",
+    "",
+    "Windows では ~ を %USERPROFILE% に読みかえてください。"
+  ) -join "`n"
+  [System.IO.File]::WriteAllText($AGM, $agents + "`n", (New-Object System.Text.UTF8Encoding($false)))
+  Write-Host "AGENTS.md を作りました"
+}
+$CLM = Join-Path $WORK "CLAUDE.md"
+if (-not (Test-Path $CLM)) {
+  [System.IO.File]::WriteAllText($CLM, "@AGENTS.md`n", (New-Object System.Text.UTF8Encoding($false)))
+  Write-Host "CLAUDE.md を作りました"
 }
 
 Write-Host ""

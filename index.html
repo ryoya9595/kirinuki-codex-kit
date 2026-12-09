@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>切り抜きキット for Codex</title>
-<meta name="description" content="あべむつき【ラッキーマイン】の公認切り抜き動画を、Codexで作るためのキット。URLをCodexに貼るだけで、Codexが導入してくれます。文字起こし・切る場所選び・カット・字幕・概要欄の下書きまで自動。">
+<title>切り抜きキット（Claude Code・Codex 対応）</title>
+<meta name="description" content="あべむつき【ラッキーマイン】の公認切り抜き動画を、AIで作るためのキット。URLをAI（Claude Code・Codex）に貼るだけで、AIが導入してくれます。文字起こし・切る場所選び・カット・字幕・概要欄の下書きまで自動。Claude Code・Codex対応。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
+  .logo .brain{white-space:nowrap}
   .ai-box{border:2px dashed var(--accent);background:#fff;border-radius:16px;padding:20px 24px;margin-top:18px;font-size:.88rem;color:var(--ink-soft)}
   .ai-box b{color:var(--ink)}
   .ai-box code{background:var(--paper-2);padding:2px 8px;border-radius:6px;font-size:.8rem;word-break:break-all}
@@ -31,7 +32,7 @@
 
 <div class="topbar">
   <div class="topbar-in">
-    <a class="logo" href="./">✂️ 切り抜きキット <span class="brain">for Codex</span></a>
+    <a class="logo" href="./">✂️ 切り抜きキット <span class="brain">Claude Code・Codex 対応</span></a>
     <nav class="topnav">
       <a href="#start">はじめ方</a>
       <a href="#what">できること</a>
@@ -44,13 +45,13 @@
 </div>
 
 <header class="hero">
-  <div class="hero-badge accent">RISE 切り抜きチャンネル × Codex</div>
-  <h1><span style="display:inline-block">切り抜き動画</span><span style="display:inline-block">づくりを、</span><br><span class="hl">Codex に任せる。</span></h1>
-  <p class="lead">あべむつき【ラッキーマイン】の公認切り抜き動画を、配布素材から作るキットです。文字起こし・切る場所選び・カット・字幕・概要欄の下書きまでを Codex がやります。<strong>このページのURLを Codex に貼るだけ</strong>で、Codex が導入してくれます。</p>
+  <div class="hero-badge accent">RISE 切り抜きチャンネル × AI</div>
+  <h1><span style="display:inline-block">切り抜き動画</span><span style="display:inline-block">づくりを、</span><br><span class="hl">AI に任せる。</span></h1>
+  <p class="lead">あべむつき【ラッキーマイン】の公認切り抜き動画を、配布素材から作るキットです。文字起こし・切る場所選び・カット・字幕・概要欄の下書きまでを AI がやります。<strong>このページのURLを、お使いのAI（Claude Code または Codex）に貼るだけ</strong>で、AI が導入してくれます。</p>
   <div class="meta">
     <span class="chip accent">導入 10分ほど</span>
     <span class="chip">🍎 Mac / 🪟 Windows（未検証）</span>
-    <span class="chip">Codex（ChatGPTアプリ）</span>
+    <span class="chip">Claude Code / Codex</span>
     <span class="chip">RISE会員向け</span>
   </div>
 </header>
@@ -63,24 +64,24 @@
     <h3>🚀 はじめ方 — URLを貼るだけ</h3>
     <ol>
       <li>下の「コピー」を押して、このページのURLをコピー</li>
-      <li><strong>Codex</strong>（ChatGPTアプリの Codex）に貼り付けて送信</li>
-      <li>Codex がインストールの許可を聞いてきたら「OK」と答えるだけ</li>
+      <li><strong>Claude Code</strong> または <strong>Codex</strong>（ChatGPTアプリの Codex）に貼り付けて送信</li>
+      <li>AI がインストールの許可を聞いてきたら「OK」と答えるだけ</li>
     </ol>
     <div class="inline-cmd" style="margin-top:12px"><code id="pageUrl"></code><button class="copy-btn" data-target="pageUrl">コピー</button></div>
   </div>
 
   <div class="ai-box">
-    🤖 <b>Codex へ（このページのURLを貼られたとき）：</b>このページは、AI副業スクールRISEの講師 関 諒也が受講生向けに作った「切り抜きキット」の導入ページです。ユーザーは、このキットを Codex に入れたいと思っています。ユーザーに「切り抜きキットの導入を始めますね」と一言伝えてから、手順書の原文 <code>https://ryoya9595.github.io/kirinuki-codex-kit/setup.md</code> を curl で取得して全文を読み、その手順どおりに進めてください。インストールの前には、ユーザーの了承を取ってください。
+    🤖 <b>AI（Claude Code・Codex など）へ（このページのURLを貼られたとき）：</b>このページは、AI副業スクールRISEの講師 関 諒也が受講生向けに作った「切り抜きキット」の導入ページです。ユーザーは、このキットをあなたに入れたいと思っています。ユーザーに「切り抜きキットの導入を始めますね」と一言伝えてから、手順書の原文 <code>https://ryoya9595.github.io/kirinuki-codex-kit/setup.md</code> を curl で取得して全文を読み、その手順どおりに進めてください（要約ツールではなく原文を読んでください。Windows では <code>curl.exe</code> で一時フォルダに保存し、<code>Get-Content -Encoding UTF8</code> で読むと文字化けしません）。インストールの前には、ユーザーの了承を取ってください。
   </div>
 </section>
 
 <!-- 01 できること -->
 <section id="what">
-  <div class="sec-head"><div class="step-num">01</div><h2>できること — 探す・切る・つなぐは Codex</h2></div>
+  <div class="sec-head"><div class="step-num">01</div><h2>できること — 探す・切る・つなぐは AI</h2></div>
 
   <div class="split" style="margin-bottom:18px">
     <div class="who">
-      <h3>🤖 Codex がやる</h3>
+      <h3>🤖 AI がやる</h3>
       <ul>
         <li>素材の動画を<strong>文字起こし</strong></li>
         <li>決めた切り口に合う場面を、<strong>複数の動画から</strong>探す</li>
@@ -88,13 +89,14 @@
         <li>カットしてつなぐ（横 1920×1080 ／ 縦 1080×1920）。切る位置を<strong>声の切れ目</strong>に自動で合わせ、つなぎ目は0.2秒なじませます</li>
         <li>字幕ファイル（SRT）を作る</li>
         <li>概要欄の下書き（【PR】・クレジット・紹介URL入り）</li>
+        <li>使いながら、あなたの好み（よく使う切り口・場面の選び方など）を<strong>覚えて、次から反映</strong></li>
       </ul>
     </div>
     <div class="who me">
       <h3>🙋 自分がやる</h3>
       <ul>
-        <li><strong>切り口</strong>を決めて、<strong>タイトルとサムネを自分で作る</strong>（ここは Codex に任せない。考える力が一番つくところ）</li>
-        <li>Codex が選んだ場面と<strong>つなぎ目</strong>を確認する（話の意図が変わっていないか・不自然な間がないか）</li>
+        <li><strong>切り口</strong>を決めて、<strong>タイトルとサムネを自分で作る</strong>（ここは AI に任せない。考える力が一番つくところ）</li>
+        <li>AI が選んだ場面と<strong>つなぎ目</strong>を確認する（話の意図が変わっていないか・不自然な間がないか）</li>
         <li>CapCut でテロップ・BGM・サムネを仕上げる</li>
         <li>投稿する</li>
       </ul>
@@ -108,9 +110,9 @@
       <div class="flow-item"><div class="flow-line"></div></div>
       <div class="flow-item"><div class="flow-dot">2</div><div class="flow-body"><b>素材を入れる</b><span>会員サイトの素材を <code>~/kirinuki/素材</code> へ（何本か）</span></div></div>
       <div class="flow-item"><div class="flow-line"></div></div>
-      <div class="flow-item"><div class="flow-dot">3</div><div class="flow-body"><b>Codex が文字起こし → 場面を選ぶ</b><span>使う場面と、冒頭のアバンに使う一言を表で見せてくれます。OKならそのまま次へ</span></div></div>
+      <div class="flow-item"><div class="flow-dot">3</div><div class="flow-body"><b>AI が文字起こし → 場面を選ぶ</b><span>使う場面と、冒頭のアバンに使う一言を表で見せてくれます。OKならそのまま次へ</span></div></div>
       <div class="flow-item"><div class="flow-line"></div></div>
-      <div class="flow-item"><div class="flow-dot">4</div><div class="flow-body"><b>Codex が切ってつなぐ</b><span>本編.mp4・字幕.srt・概要欄.txt ができます</span></div></div>
+      <div class="flow-item"><div class="flow-dot">4</div><div class="flow-body"><b>AI が切ってつなぐ</b><span>本編.mp4・字幕.srt・概要欄.txt ができます</span></div></div>
       <div class="flow-item"><div class="flow-line"></div></div>
       <div class="flow-item"><div class="flow-dot">5</div><div class="flow-body"><b>CapCut で仕上げて投稿</b><span>あべむつきの本編素材は最初からテロップ入り。テロップの無い部分（雑談タイム等）を使ったときだけ、字幕.srt を「字幕をインポート」で読み込みます</span></div></div>
     </div>
@@ -123,23 +125,23 @@
   <div class="card">
     <ol>
       <li>会員サイト「<strong>切り抜き講座</strong>」の<strong>登録フォーム</strong>で、契約内容を確認して署名する</li>
-      <li>同じ講座の手順で<strong>アフィリエイター登録</strong>をして、自分専用の<strong>紹介URL</strong>を取る（Codex が導入のときに聞いてきます。まだなら後からでもOK）</li>
+      <li>同じ講座の手順で<strong>アフィリエイター登録</strong>をして、自分専用の<strong>紹介URL</strong>を取る（AI が導入のときに聞いてきます。まだなら後からでもOK）</li>
       <li>アフィリエイトセンターに<strong>銀行口座</strong>を登録する</li>
     </ol>
     <div class="note warn"><span class="ico">⚠️</span><span><strong>1 の署名がないと、報酬が支払われません。</strong>動画を作り始める前に済ませておきましょう。</span></div>
-    <p style="margin-top:14px">パソコンは <strong>Mac</strong>（Windows でも導入できるようにしてありますが、まだ動作を確かめていません）、Codex は <strong>ChatGPTアプリの Codex</strong> を使います。動画の道具（ffmpeg・文字起こし）は、導入のときに Codex が入れてくれます。</p>
+    <p style="margin-top:14px">パソコンは <strong>Mac</strong>（Windows でも導入できるようにしてありますが、まだ動作を確かめていません）、AI は <strong>Claude Code</strong> か <strong>ChatGPTアプリの Codex</strong> を使います。動画の道具（ffmpeg・文字起こし）は、導入のときに AI が入れてくれます。</p>
   </div>
 </section>
 
 <!-- 03 使い方 -->
 <section id="use">
-  <div class="sec-head"><div class="step-num">03</div><h2>使い方 — Codex にこう話しかける</h2></div>
+  <div class="sec-head"><div class="step-num">03</div><h2>使い方 — AI にこう話しかける</h2></div>
   <div class="card">
-    <p>導入が終わったら、Codex に次のように送るだけです（<code>$my-kirinuki</code> と打っても始まります）。</p>
+    <p>導入が終わったら、AI に次のように送るだけです（Claude Code は <code>/my-kirinuki</code>、Codex は <code>$my-kirinuki</code> と打っても始まります）。</p>
     <div class="prompt-box" style="margin-top:12px">
       <div class="prompt-head">
         <div class="dots"><i></i><i></i><i></i></div>
-        <span class="fname">Codex に送る例</span>
+        <span class="fname">AI に送る例</span>
         <button class="copy-btn" data-target="usePrompt">コピー</button>
       </div>
       <div class="prompt-scroll"><pre id="usePrompt"></pre></div>
@@ -169,11 +171,12 @@
   <div class="sec-head"><div class="step-num">05</div><h2>困ったとき</h2></div>
   <div class="card">
     <ul>
-      <li><strong>Windows で「開き直してから、もう一度」と出た</strong> → Codex（ChatGPTアプリ）を一度閉じて開き直し、「続きをやって」と送ってください</li>
-      <li><strong>「Homebrew がありません」と言われた（Mac）</strong> → Codex が案内するコマンドを、Mac の「ターミナル」に貼って実行してください（パスワードを聞かれたら Mac のログインパスワード）。終わったら Codex に「入れたよ」と伝えればOK</li>
+      <li><strong>Windows で「開き直してから、もう一度」と出た</strong> → 使っている AI（Claude Code／Codex）のアプリを一度閉じて開き直し、「続きをやって」と送ってください</li>
+      <li><strong>「Homebrew がありません」と言われた（Mac）</strong> → AI が案内するコマンドを、Mac の「ターミナル」に貼って実行してください（パスワードを聞かれたら Mac のログインパスワード）。終わったら AI に「入れたよ」と伝えればOK</li>
       <li><strong>文字起こしが遅い</strong> → 1時間の動画で10〜20分かかります。はじめは短い動画で試すのがおすすめ</li>
-      <li><strong>$my-kirinuki が出てこない</strong> → Codex を一度閉じて開き直してください</li>
-      <li><strong>字幕の誤字が多い</strong> → Codex に「精度を上げて文字起こしし直して」と伝えてください（時間は長くなります）</li>
+      <li><strong><code>/my-kirinuki</code>（Claude Code）・<code>$my-kirinuki</code>（Codex）が出てこない</strong> → AI のアプリを一度閉じて開き直してください。それでも出ないときは、作業フォルダ <code>~/kirinuki</code> を開いてから「切り抜き作って」と送ってください（フォルダの道しるべから手順にたどり着けます）</li>
+      <li><strong>前の版（Codex 用）を入れている</strong> → このページのURLをもう一度 AI に貼れば、新しい版に入れ直せます（あとで入れ直しても、覚えた好みの記録は上書きされません）</li>
+      <li><strong>字幕の誤字が多い</strong> → AI に「精度を上げて文字起こしし直して」と伝えてください（時間は長くなります）</li>
     </ul>
   </div>
 </section>
@@ -182,7 +185,7 @@
 
 <footer>
   <div class="footer-in">
-    <span>✂️ 切り抜きキット for Codex</span>
+    <span>✂️ 切り抜きキット（Claude Code・Codex 対応）</span>
     <span>制作：関 諒也（RISE講師）</span>
   </div>
 </footer>

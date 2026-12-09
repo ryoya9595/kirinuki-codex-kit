@@ -1,8 +1,7 @@
 // ===== コピー用テキスト =====
 const PAGE_URL = "https://ryoya9595.github.io/kirinuki-codex-kit/";
 
-const USE_PROMPT = `$my-kirinuki
-切り抜き動画を作りたいです。
+const USE_PROMPT = `切り抜き動画を作りたいです。（my-kirinuki を使って）
 切り口：あべむつきがAIを使いこなす場面まとめ
 形式：横（YouTube）
 素材は ~/kirinuki/素材 に入れました。`;
