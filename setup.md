@@ -34,7 +34,7 @@ AIが「文字起こし → 切り口に合う場面を複数の動画から選�
 
 **Mac**
 ```bash
-BASE="https://ryoya9595.github.io/kirinuki-codex-kit/skill/my-kirinuki"
+BASE="https://kirinuki-kit-r6t9.pages.dev/skill/my-kirinuki"
 DEST="$HOME/.claude/skills/my-kirinuki"   # Codex のときは $HOME/.agents/skills/my-kirinuki
 mkdir -p "$DEST/scripts"
 curl -fsSL "$BASE/SKILL.md" -o "$DEST/SKILL.md"
@@ -47,7 +47,7 @@ ls -la "$DEST" "$DEST/scripts"
 **Windows（PowerShell）**
 ```powershell
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$BASE = "https://ryoya9595.github.io/kirinuki-codex-kit/skill/my-kirinuki"
+$BASE = "https://kirinuki-kit-r6t9.pages.dev/skill/my-kirinuki"
 $DEST = Join-Path $HOME ".claude\skills\my-kirinuki"   # Codex のときは ".agents\skills\my-kirinuki"
 New-Item -ItemType Directory -Force (Join-Path $DEST "scripts") | Out-Null
 Invoke-WebRequest -UseBasicParsing "$BASE/SKILL.md" -OutFile (Join-Path $DEST "SKILL.md")

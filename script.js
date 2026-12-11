@@ -1,5 +1,5 @@
 // ===== コピー用テキスト =====
-const PAGE_URL = "https://ryoya9595.github.io/kirinuki-codex-kit/";
+const PAGE_URL = "https://kirinuki-kit-r6t9.pages.dev/";
 
 const USE_PROMPT = `切り抜き動画を作りたいです。（my-kirinuki を使って）
 切り口：あべむつきがAIを使いこなす場面まとめ
